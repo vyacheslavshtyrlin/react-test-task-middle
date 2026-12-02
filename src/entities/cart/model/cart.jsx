@@ -9,8 +9,10 @@ import {
 import { selectCartItems } from "./selectCartItems";
 import { calculateCartTotals } from "./calculateCartTotals";
 import { readCartState, writeCartState } from "./cartStorage";
-import { cartReducer, itemKey } from "./cartReducer";
-import { MAX_QUANTITY, PROMO_CODE } from "./cartConfig";
+import { cartReducer } from "./cartReducer";
+import { findCartItem } from "./cartItem";
+import { MAX_QUANTITY } from "./cartConfig";
+import { isValidPromoCode } from "./promoCode";
 
 const CartContext = createContext(null);
 
@@ -35,9 +37,7 @@ export function CartProvider({ products, sizes, status, children }) {
     if (status !== "success" || !color?.sizes.includes(item.sizeId)) {
       return false;
     }
-    const existing = state.items.find(
-      (entry) => itemKey(entry) === itemKey(item),
-    );
+    const existing = findCartItem(state.items, item);
 
     if (existing?.quantity >= MAX_QUANTITY) {
       return false;
@@ -50,7 +50,7 @@ export function CartProvider({ products, sizes, status, children }) {
   function applyPromo(value) {
     const code = value.trim().toUpperCase();
 
-    if (!PROMO_CODE || code !== PROMO_CODE) {
+    if (!isValidPromoCode(code)) {
       return false;
     }
 

@@ -1,14 +1,12 @@
-import { MAX_QUANTITY, PROMO_CODE } from "./cartConfig";
-
-export function itemKey({ productId, colorId, sizeId }) {
-  return `${productId}:${colorId}:${sizeId}`;
-}
+import { MAX_QUANTITY } from "./cartConfig";
+import { findCartItem, itemKey } from "./cartItem";
+import { isValidPromoCode } from "./promoCode";
 
 export function cartReducer(state, action) {
   switch (action.type) {
     case "add": {
       const key = itemKey(action.item);
-      const existing = state.items.find((item) => itemKey(item) === key);
+      const existing = findCartItem(state.items, action.item);
 
       if (!existing) {
         return {
@@ -53,7 +51,7 @@ export function cartReducer(state, action) {
       };
 
     case "apply-promo":
-      return PROMO_CODE && action.code === PROMO_CODE
+      return isValidPromoCode(action.code)
         ? { ...state, promo: action.code }
         : state;
 

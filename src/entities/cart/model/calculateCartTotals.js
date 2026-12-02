@@ -1,4 +1,5 @@
-import { DISCOUNT_PERCENT, PROMO_CODE } from "./cartConfig";
+import { DISCOUNT_PERCENT } from "./cartConfig";
+import { isValidPromoCode } from "./promoCode";
 
 export function calculateCartTotals(items, promo) {
   let count = 0;
@@ -13,10 +14,9 @@ export function calculateCartTotals(items, promo) {
     availableCount += item.quantity;
     subtotal += item.price * item.quantity;
   }
-  const discount =
-    PROMO_CODE && promo === PROMO_CODE
-      ? Math.round((subtotal * DISCOUNT_PERCENT) / 100)
-      : 0;
+  const discount = isValidPromoCode(promo)
+    ? Math.round((subtotal * DISCOUNT_PERCENT) / 100)
+    : 0;
 
   return {
     count,

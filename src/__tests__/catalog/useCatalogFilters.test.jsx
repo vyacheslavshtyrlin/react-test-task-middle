@@ -1,8 +1,8 @@
 import { act } from "react-dom/test-utils";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
-import { useCatalogFilters } from "./useCatalogFilters";
-import CatalogFilters, { CatalogToolbar } from "..";
+import { useCatalogFilters } from "../../features/filter-products/model/useCatalogFilters";
+import CatalogFilters, { CatalogToolbar } from "../../features/filter-products";
 
 const categories = [{ id: 1 }, { id: 2 }];
 const sizes = [

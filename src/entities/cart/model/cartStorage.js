@@ -1,6 +1,7 @@
 import { readStorage, writeStorage } from "../../../shared/lib/storage";
-import { itemKey } from "./cartReducer";
-import { MAX_QUANTITY, PROMO_CODE } from "./cartConfig";
+import { itemKey } from "./cartItem";
+import { MAX_QUANTITY } from "./cartConfig";
+import { isValidPromoCode } from "./promoCode";
 
 const STORAGE_KEY = "forma.cart.v1";
 
@@ -35,7 +36,7 @@ export function readCartState() {
 
   return {
     items: [...itemsByKey.values()],
-    promo: saved?.promo === PROMO_CODE ? PROMO_CODE : "",
+    promo: isValidPromoCode(saved?.promo) ? saved.promo : "",
   };
 }
 

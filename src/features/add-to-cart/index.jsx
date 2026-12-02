@@ -1,16 +1,11 @@
 import { useState } from "react";
-import { useCart, MAX_QUANTITY } from "../../entities/cart";
+import { useCart, MAX_QUANTITY, findCartItem } from "../../entities/cart";
 import { Icon } from "../../shared/ui";
 
 export default function AddToCart({ productId, colorId, sizeId, available }) {
   const { addItem, items } = useCart();
   const [added, setAdded] = useState(false);
-  const item = items.find(
-    (item) =>
-      item.productId === productId &&
-      item.colorId === colorId &&
-      item.sizeId === sizeId,
-  );
+  const item = findCartItem(items, { productId, colorId, sizeId });
   const atLimit = item?.quantity >= MAX_QUANTITY;
   let label = "Добавить в корзину";
 

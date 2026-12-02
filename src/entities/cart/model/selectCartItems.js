@@ -1,5 +1,5 @@
 import { toMinor } from "../../../shared/lib/money";
-import { itemKey } from "./cartReducer";
+import { itemKey } from "./cartItem";
 
 export function selectCartItems(cartItems, products, sizes) {
   const productsById = new Map(

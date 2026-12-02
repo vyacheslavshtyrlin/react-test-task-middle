@@ -1,4 +1,4 @@
-import { filterProducts } from "./filterProducts";
+import { filterProducts } from "../../features/filter-products/model/filterProducts";
 
 const products = [
   {

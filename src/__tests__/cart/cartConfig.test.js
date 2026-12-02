@@ -12,7 +12,7 @@ afterEach(() => {
 test("normalizes the configured promo code", () => {
   process.env.REACT_APP_PROMO_CODE = "  test10  ";
   jest.resetModules();
-  const { PROMO_CODE } = require("./cartConfig");
+  const { PROMO_CODE } = require("../../entities/cart/model/cartConfig");
 
   expect(PROMO_CODE).toBe("TEST10");
 });
@@ -26,10 +26,12 @@ test.each([undefined, "", "   "])(
       process.env.REACT_APP_PROMO_CODE = configuredCode;
     }
     jest.resetModules();
-    const { PROMO_CODE } = require("./cartConfig");
-    const { cartReducer } = require("./cartReducer");
-    const { readCartState } = require("./cartStorage");
-    const { calculateCartTotals } = require("./calculateCartTotals");
+    const { PROMO_CODE } = require("../../entities/cart/model/cartConfig");
+    const { cartReducer } = require("../../entities/cart/model/cartReducer");
+    const { readCartState } = require("../../entities/cart/model/cartStorage");
+    const {
+      calculateCartTotals,
+    } = require("../../entities/cart/model/calculateCartTotals");
     const state = { items: [], promo: "" };
 
     expect(PROMO_CODE).toBe("");

@@ -1,6 +1,6 @@
-import { calculateCartTotals } from "./calculateCartTotals";
+import { calculateCartTotals } from "../../entities/cart/model/calculateCartTotals";
 
-jest.mock("./cartConfig", () => ({
+jest.mock("../../entities/cart/model/cartConfig", () => ({
   PROMO_CODE: "TEST10",
   DISCOUNT_PERCENT: 10,
 }));

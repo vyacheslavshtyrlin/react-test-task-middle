@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { patchSearchParams } from "../../../shared/lib/searchParams";
 
 export function useVariant(product) {
   const [params, setParams] = useSearchParams();
@@ -11,14 +12,11 @@ export function useVariant(product) {
   const sizeId = color.sizes.find((id) => String(id) === sizeParam);
 
   function update(colorId, selectedSize) {
-    const next = new URLSearchParams(params);
+    const next = patchSearchParams(params, {
+      color: colorId,
+      size: selectedSize || null,
+    });
 
-    next.set("color", String(colorId));
-    if (selectedSize) {
-      next.set("size", String(selectedSize));
-    } else {
-      next.delete("size");
-    }
     setParams(next, { replace: true });
   }
 

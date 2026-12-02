@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { patchSearchParams } from "../../../shared/lib/searchParams";
 
 const defaultFilters = {
   search: "",
@@ -25,29 +26,14 @@ export function useCatalogFilters(categories, sizes = []) {
   };
 
   function updateFilters(nextFilters, replace) {
-    const nextParams = new URLSearchParams(params);
+    const nextParams = patchSearchParams(params, {
+      search: nextFilters.search || null,
+      inStock: nextFilters.inStock ? "1" : null,
+      category: nextFilters.category || null,
+      sizes: nextFilters.sizes,
+      sort: nextFilters.sort === "default" ? null : nextFilters.sort,
+    });
 
-    nextParams.delete("search");
-    nextParams.delete("category");
-    nextParams.delete("sizes");
-    nextParams.delete("inStock");
-    nextParams.delete("sort");
-
-    if (nextFilters.search) {
-      nextParams.set("search", nextFilters.search);
-    }
-    if (nextFilters.inStock) {
-      nextParams.set("inStock", "1");
-    }
-    if (nextFilters.category) {
-      nextParams.set("category", nextFilters.category);
-    }
-    for (const size of nextFilters.sizes) {
-      nextParams.append("sizes", size);
-    }
-    if (nextFilters.sort !== "default") {
-      nextParams.set("sort", nextFilters.sort);
-    }
     if (nextParams.toString() === params.toString()) {
       return;
     }
