@@ -23,7 +23,7 @@ export default function ProductDetailsPage() {
   });
 
   return (
-    <div className="page-container">
+    <div className="page-container product-page">
       <DataState status={status} retry={retry}>
         {!product ? (
           <EmptyState eyebrow="404 / Товар" title="Товар не найден">

@@ -18,9 +18,6 @@ export default function ProductCard({ product, index }) {
           alt={product.name}
           loading={index < 3 ? "eager" : "lazy"}
         />
-        <span className="photo-label">
-          {String(index + 1).padStart(2, "0")} / {product.brand}
-        </span>
         {!available && <span className="stock-label">Нет в наличии</span>}
         <span className="card-arrow">
           <Icon name="arrow" />
@@ -32,7 +29,7 @@ export default function ProductCard({ product, index }) {
       </div>
       <div className="product-caption">
         <span>{product.brand}</span>
-        <span>{product.colors.length} цвета</span>
+        <span>Цветов: {product.colors.length}</span>
       </div>
     </Link>
   );

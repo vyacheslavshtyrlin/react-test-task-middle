@@ -5,6 +5,7 @@ export default function ApplyPromoCode() {
   const { promo, applyPromo, removePromo } = useCart();
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const [expanded, setExpanded] = useState(false);
   const inputRef = useRef(null);
   const removeButtonRef = useRef(null);
   const previousPromo = useRef(promo);
@@ -47,39 +48,57 @@ export default function ApplyPromoCode() {
             onClick={() => {
               removePromo();
               setError("");
+              setExpanded(true);
             }}
           >
             Убрать
           </button>
         </div>
       ) : (
-        <form onSubmit={submit}>
-          <label htmlFor="promo-code">Есть промокод?</label>
-          <div className="promo-input">
-            <input
-              ref={inputRef}
-              id="promo-code"
-              name="promo"
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              value={value}
-              onChange={(e) => {
-                setValue(e.target.value);
-                setError("");
-              }}
-              placeholder="Введите код"
-              aria-invalid={!!error}
-              aria-describedby={error ? "promo-error" : "promo-hint"}
-            />
-            <button type="submit" disabled={!value.trim()}>
-              Применить
-            </button>
-          </div>
-          <p className="field-hint" id="promo-hint">
-            Для знакомства: {PROMO_CODE} даёт скидку {DISCOUNT_PERCENT}%.
-          </p>
-        </form>
+        <>
+          <button
+            type="button"
+            className="promo-toggle"
+            aria-expanded={expanded}
+            aria-controls="promo-panel"
+            onClick={() => {
+              setExpanded((previous) => !previous);
+              setError("");
+            }}
+          >
+            Есть промокод?{" "}
+            <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+          </button>
+          <form id="promo-panel" hidden={!expanded} onSubmit={submit}>
+            <label className="sr-only" htmlFor="promo-code">
+              Промокод
+            </label>
+            <div className="promo-input">
+              <input
+                ref={inputRef}
+                id="promo-code"
+                name="promo"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                value={value}
+                onChange={(e) => {
+                  setValue(e.target.value);
+                  setError("");
+                }}
+                placeholder="Введите код…"
+                aria-invalid={!!error}
+                aria-describedby={error ? "promo-error" : "promo-hint"}
+              />
+              <button type="submit" disabled={!value.trim()}>
+                Применить
+              </button>
+            </div>
+            <p className="field-hint" id="promo-hint">
+              Для знакомства: {PROMO_CODE} даёт скидку {DISCOUNT_PERCENT}%.
+            </p>
+          </form>
+        </>
       )}
       {error && (
         <p className="form-error" id="promo-error" role="alert">

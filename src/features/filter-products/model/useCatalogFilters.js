@@ -1,12 +1,25 @@
 import { useSearchParams } from "react-router-dom";
 
-const defaultFilters = { search: "", inStock: false, sort: "default" };
+const defaultFilters = {
+  search: "",
+  category: "",
+  sizes: [],
+  inStock: false,
+  sort: "default",
+};
 
-export function useCatalogFilters() {
+export function useCatalogFilters(categories, sizes = []) {
   const [params, setParams] = useSearchParams();
   const sort = params.get("sort");
+  const category = params.get("category");
   const filters = {
     search: params.get("search") ?? "",
+    sizes: sizes
+      .filter((size) => params.getAll("sizes").includes(String(size.id)))
+      .map((size) => String(size.id)),
+    category: categories.some((item) => String(item.id) === category)
+      ? category
+      : "",
     inStock: params.get("inStock") === "1",
     sort: sort === "asc" || sort === "desc" ? sort : "default",
   };
@@ -15,6 +28,8 @@ export function useCatalogFilters() {
     const nextParams = new URLSearchParams(params);
 
     nextParams.delete("search");
+    nextParams.delete("category");
+    nextParams.delete("sizes");
     nextParams.delete("inStock");
     nextParams.delete("sort");
 
@@ -23,6 +38,12 @@ export function useCatalogFilters() {
     }
     if (nextFilters.inStock) {
       nextParams.set("inStock", "1");
+    }
+    if (nextFilters.category) {
+      nextParams.set("category", nextFilters.category);
+    }
+    for (const size of nextFilters.sizes) {
+      nextParams.append("sizes", size);
     }
     if (nextFilters.sort !== "default") {
       nextParams.set("sort", nextFilters.sort);

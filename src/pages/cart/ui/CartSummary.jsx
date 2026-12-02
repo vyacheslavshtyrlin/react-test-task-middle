@@ -30,7 +30,7 @@ export default function CartSummary() {
           Товары не в наличии не включены в стоимость заказа.
         </p>
       )}
-      <Link className="button button-wide" to="/">
+      <Link className="summary-return" to="/">
         Вернуться в каталог
         <Icon name="arrow" />
       </Link>
