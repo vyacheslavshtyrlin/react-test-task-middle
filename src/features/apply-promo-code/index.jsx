@@ -30,6 +30,10 @@ export default function ApplyPromoCode() {
     setValue("");
   }
 
+  if (!PROMO_CODE) {
+    return null;
+  }
+
   return (
     <div className="promo-section">
       {promo ? (

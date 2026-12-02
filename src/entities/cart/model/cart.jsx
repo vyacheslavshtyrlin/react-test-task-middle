@@ -9,7 +9,8 @@ import {
 import { selectCartItems } from "./selectCartItems";
 import { calculateCartTotals } from "./calculateCartTotals";
 import { readCartState, writeCartState } from "./cartStorage";
-import { cartReducer, itemKey, MAX_QUANTITY, PROMO_CODE } from "./cartReducer";
+import { cartReducer, itemKey } from "./cartReducer";
+import { MAX_QUANTITY, PROMO_CODE } from "./cartConfig";
 
 const CartContext = createContext(null);
 
@@ -49,7 +50,7 @@ export function CartProvider({ products, sizes, status, children }) {
   function applyPromo(value) {
     const code = value.trim().toUpperCase();
 
-    if (code !== PROMO_CODE) {
+    if (!PROMO_CODE || code !== PROMO_CODE) {
       return false;
     }
 

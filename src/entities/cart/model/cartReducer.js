@@ -1,6 +1,4 @@
-export const MAX_QUANTITY = 999;
-export const PROMO_CODE = "TEST10";
-export const DISCOUNT_PERCENT = 10;
+import { MAX_QUANTITY, PROMO_CODE } from "./cartConfig";
 
 export function itemKey({ productId, colorId, sizeId }) {
   return `${productId}:${colorId}:${sizeId}`;
@@ -55,7 +53,7 @@ export function cartReducer(state, action) {
       };
 
     case "apply-promo":
-      return action.code === PROMO_CODE
+      return PROMO_CODE && action.code === PROMO_CODE
         ? { ...state, promo: action.code }
         : state;
 

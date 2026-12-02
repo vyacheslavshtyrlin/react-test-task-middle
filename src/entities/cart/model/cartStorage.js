@@ -1,5 +1,6 @@
 import { readStorage, writeStorage } from "../../../shared/lib/storage";
-import { itemKey, MAX_QUANTITY, PROMO_CODE } from "./cartReducer";
+import { itemKey } from "./cartReducer";
+import { MAX_QUANTITY, PROMO_CODE } from "./cartConfig";
 
 const STORAGE_KEY = "forma.cart.v1";
 

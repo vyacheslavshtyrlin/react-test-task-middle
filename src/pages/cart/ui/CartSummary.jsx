@@ -5,13 +5,13 @@ import { Icon } from "../../../shared/ui";
 import { formatMoney } from "../../../shared/lib/money";
 
 export default function CartSummary() {
-  const { count, subtotal, discount, total, promo } = useCart();
+  const { count, availableCount, subtotal, discount, total, promo } = useCart();
 
   return (
     <aside className="cart-summary">
       <h2>Ваш заказ</h2>
       <div className="summary-line">
-        <span>Товары, {count} шт.</span>
+        <span>Товары, {availableCount} шт.</span>
         <span>{formatMoney(subtotal)}</span>
       </div>
       {promo && (
@@ -25,7 +25,11 @@ export default function CartSummary() {
         <span>Итого</span>
         <strong>{formatMoney(total)}</strong>
       </div>
-      <p className="summary-note"></p>
+      {availableCount < count && (
+        <p className="summary-note">
+          Товары не в наличии не включены в стоимость заказа.
+        </p>
+      )}
       <Link className="button button-wide" to="/">
         Вернуться в каталог
         <Icon name="arrow" />
